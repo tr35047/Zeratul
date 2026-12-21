@@ -11,10 +11,11 @@ test('official registry exposes the special card pack', () => {
 });
 
 test('page loads card pool logic before the app with current cache keys', () => {
-	const logicIndex = indexSource.indexOf('card-pool-logic.js?v=20261015');
-	const appIndex = indexSource.indexOf('app.js?v=20261015');
+	const logicIndex = indexSource.indexOf('card-pool-logic.js?v=20261222');
+	const appIndex = indexSource.indexOf('app.js?v=20261222');
 	assert.ok(logicIndex >= 0);
 	assert.ok(appIndex > logicIndex);
+	assert.match(appSource, /ASSET_VERSION\s*=\s*'20261222'/);
 });
 
 test('app uses special grouping and recommendation filtering helpers', () => {
