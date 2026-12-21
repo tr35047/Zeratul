@@ -52,13 +52,13 @@
 		{key: 'pack2', name: '作战计划', file: 'resource/data/pack2.js'},
 		// {key: 'pack3', name: '卷土重来', file: 'resource/data/pack3.js'},
 		{key: 'pack4', name: '时不我待', file: 'resource/data/pack4.js'},
-		{key: 'pack5', name: '重装上阵', file: 'resource/data/pack5.js'},
 		{key: 'pack6', name: '穷兵黩武', file: 'resource/data/pack6.js'},
 		{key: 'pack7', name: '一念之差', file: 'resource/data/pack7.js'},
 		{key: 'pack9', name: '身经百战', file: 'resource/data/pack9.js'},
 		{key: 'pack10', name: '比特狂潮', file: 'resource/data/pack10.js'},
 		{key: 'pack11', name: '中世纪集市', file: 'resource/data/pack11.js'},
 		{key: 'pack12', name: '嘉年庆典', file: 'resource/data/pack12.js'},
+		{key: 'pack13', name: '智能学派', file: 'resource/data/pack13.js'},
 		{key: 'packDuo1', name: '同卵双狗', file: 'resource/data/packDuo1.js'},
 		{key: 'packSpecial', name: '特殊卡牌', file: 'resource/data/packSpecial.js'}
 	];

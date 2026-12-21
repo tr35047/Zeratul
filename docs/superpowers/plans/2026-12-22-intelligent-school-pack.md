@@ -28,7 +28,7 @@
 - Consumes: `window._packData[packKey]` 数据和 `app.js` 三个注册表。
 - Produces: 对新包、替换卡、数值调整、隐藏旧包和服务器隔离的回归约束。
 
-- [ ] **Step 1: 写入失败测试**
+- [x] **Step 1: 写入失败测试**
 
 创建测试文件，加载 `pack13.js`、`pack7.js`、`pack12.js`，并断言：
 
@@ -48,7 +48,7 @@ test('official intelligent school pack contains the confirmed cards', () => {
 
 同一文件还需断言正式服注册表包含 `pack13`、不包含 `pack5`，亚服和时代服注册表不含 `pack13`；`pack7` 包含二本“复制中心”且不含“焦土策略”；`pack12` 的“重置与决定”为 6/1350；亚服与时代服现有相关数据未改变。
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `node --test tests/official-pack-update.test.js`
 
@@ -65,7 +65,7 @@ Expected: FAIL，首先报告缺少 `resource/data/pack13.js`。
 **Interfaces:**
 - Produces: 可由记牌器和模拟器动态加载的 `pack13`；正式服注册表用 `pack13` 替换 `pack5`。
 
-- [ ] **Step 1: 新增智能学派数据**
+- [x] **Step 1: 新增智能学派数据**
 
 ```js
 window._packData = window._packData || {};
@@ -77,7 +77,7 @@ window._packData["pack13"] = {"name":"智能学派","cards":[
 ]};
 ```
 
-- [ ] **Step 2: 更新现有正式服卡牌**
+- [x] **Step 2: 更新现有正式服卡牌**
 
 将 `pack7.js` 的“焦土策略”替换为：
 
@@ -91,7 +91,7 @@ window._packData["pack13"] = {"name":"智能学派","cards":[
 {"id":"重置与决定","race":"Protess","level":4,"number":6,"value":1350},
 ```
 
-- [ ] **Step 3: 更新正式服注册表**
+- [x] **Step 3: 更新正式服注册表**
 
 从 `PACK_REGISTRY` 删除 `pack5` 项，并在 `pack12` 后加入：
 
@@ -99,7 +99,7 @@ window._packData["pack13"] = {"name":"智能学派","cards":[
 {key: 'pack13', name: '智能学派', file: 'resource/data/pack13.js'},
 ```
 
-- [ ] **Step 4: 运行目标测试**
+- [x] **Step 4: 运行目标测试**
 
 Run: `node --test tests/official-pack-update.test.js`
 
@@ -113,15 +113,16 @@ Expected: PASS。
 **Interfaces:**
 - Produces: 与当前数据包注册和文件数量一致的项目说明。
 
-- [ ] **Step 1: 更新 README**
+- [x] **Step 1: 更新 README**
 
 - 可选包列表删除 `pack5`、加入 `pack13`。
 - 目录树保留 `pack5.js` 并标记为历史保留，新增 `pack13.js`。
-- 总脚本数改为 15，总卡牌数改为 166。
-- 正式服仍启用 12 个包、154 张卡。
+- 总脚本数改为 15，总卡牌数改为 164。
+- 正式服仍启用 12 个包、152 张卡。
+- 核心包表格计数由旧文档的 92 修正为实际的 91。
 - 表格将 `pack5.js` 标记为未启用，并新增 `pack13.js | 智能学派 | 4 | 启用`。
 
-- [ ] **Step 2: 运行完整验证**
+- [x] **Step 2: 运行完整验证**
 
 Run: `node --check app.js`
 
@@ -131,7 +132,7 @@ Run: `git diff --check`
 
 Expected: 全部状态码为 0，无测试失败。
 
-- [ ] **Step 3: 提交实现**
+- [x] **Step 3: 提交实现**
 
 ```bash
 git add app.js README.md resource/data/pack7.js resource/data/pack12.js resource/data/pack13.js tests/official-pack-update.test.js
